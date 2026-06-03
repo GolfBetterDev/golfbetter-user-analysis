@@ -82,7 +82,6 @@ As a solo founder, I'm both the analyst and the decision-maker here, so these fi
 - `README.md` — this summary
 - `queries.sql` — every SQL query, commented with the question it answers
 - `charts/` — the three visualizations
-- `data/` — anonymized export (no names, emails, or user IDs)
 
 ---
 
