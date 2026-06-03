@@ -90,7 +90,7 @@ As a solo founder, I'm both the analyst and the decision-maker here, so these fi
 
 All queries are in [`queries.sql`](queries.sql). A few of the key ones:
 
-**Round-logging funnel — distinct users at each step**
+**Round-logging funnel, distinct users at each step**
 ```sql
 -- Step 1: reached the new-round page
 SELECT COUNT(DISTINCT user_id) AS new_round_page_users
