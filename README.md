@@ -120,7 +120,7 @@ WHERE event_name = 'round_started'
   );                                                           -- 37
 ```
 
-**Retention — users active on 2+ distinct days (GROUP BY + HAVING)**
+**Retention, users active on 2+ distinct days (GROUP BY + HAVING)**
 ```sql
 SELECT COUNT(*) AS returning_users
 FROM (
