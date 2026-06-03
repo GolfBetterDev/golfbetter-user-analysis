@@ -39,7 +39,7 @@ ORDER BY view_count DESC;
 
 
 -- ------------------------------------------------------------
--- 3. ROUND-LOGGING FUNNEL — distinct users at each step
+-- 3. ROUND-LOGGING FUNNEL: distinct users at each step
 --    Step 1: visited the new-round page (screen-based)
 --    Step 2: started a round (event-based)
 --    Step 3: completed a round (event-based)
@@ -65,7 +65,7 @@ WHERE event_name = 'round_completed';
 
 
 -- ------------------------------------------------------------
--- 4. FEATURE REACH — distinct users per payoff feature
+-- 4. FEATURE REACH: distinct users per payoff feature
 -- ------------------------------------------------------------
 
 -- Stats page viewers
@@ -82,7 +82,7 @@ WHERE event_name = 'practice_started';
 
 
 -- ------------------------------------------------------------
--- 5. BEHAVIOR OVERLAP — do round-loggers also view stats?
+-- 5. BEHAVIOR OVERLAP: do round-loggers also view stats?
 --    Subquery builds the set of stats-viewers; outer query counts
 --    round-starters who also appear in that set.
 -- ------------------------------------------------------------
@@ -98,7 +98,7 @@ WHERE event_name = 'round_started'
 
 
 -- ------------------------------------------------------------
--- 6. RETENTION — users active on 2+ distinct days
+-- 6. RETENTION: users active on 2+ distinct days
 --    Inner query: per user, count distinct active days; keep those with >= 2.
 --    HAVING filters groups (post-aggregation); WHERE could not, since the
 --    day-count does not exist until rows are grouped.
@@ -114,7 +114,7 @@ FROM (
 
 
 -- ------------------------------------------------------------
--- 7. REPEAT CORE ACTION — users who completed 2+ rounds
+-- 7. REPEAT CORE ACTION: users who completed 2+ rounds
 -- ------------------------------------------------------------
 SELECT COUNT(*) AS repeat_round_users
 FROM (
@@ -128,7 +128,7 @@ FROM (
 
 
 -- ------------------------------------------------------------
--- 8. ROUND ENTRY METHODS — how are rounds actually logged?
+-- 8. ROUND ENTRY METHODS: how are rounds actually logged?
 --    Run against the rounds table, not analytics_events.
 --    Key finding: live shot-by-shot tracking is a minority of rounds.
 -- ------------------------------------------------------------
